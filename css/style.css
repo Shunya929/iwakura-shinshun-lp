@@ -554,7 +554,12 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
 .last__ttl { font-family: var(--mincho); font-weight: 400; font-size: 40px; line-height: 1.55; letter-spacing: .12em; text-align: center; }
 .last__en { font-family: var(--cond); font-size: 19px; letter-spacing: .1em; color: var(--gold-light); }
 .last__msg { font-family: var(--mincho); font-size: 30px; line-height: 1.7; letter-spacing: .08em; text-align: center; }
-.conds { width: 920px; max-width: 100%; }
+.last__actions { display: flex; gap: 16px; width: 920px; max-width: 100%; }
+.last__actions > * { flex: 1; height: 80px; }
+.last__actions .btn-gold { width: auto; }
+.last__actions .btn-tel { padding-block: 0; border-color: var(--gold-light); background: rgba(255, 255, 255, .96); }
+.last__actions .btn-tel:hover { background: #fff; }
+.conds { width: 920px; max-width: 100%; padding: 36px 48px 40px; border: 1px solid rgba(217, 190, 120, .45); background: rgba(20, 17, 14, .55); }
 .conds__ttl { margin-bottom: 12px; font-family: var(--mincho); font-weight: 500; font-size: 24px; letter-spacing: .06em; color: var(--gold-light); }
 .conds__list li { position: relative; padding-left: 27px; font-size: 17px; line-height: 1.75; color: rgba(255, 255, 255, .9); }
 .conds__list li + li { margin-top: 8px; }
@@ -850,6 +855,10 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
   .last__ttl { font-size: 26px; letter-spacing: .08em; }
   .last__en { font-size: 14px; }
   .last__msg { font-size: 20px; }
+  .last__actions { flex-direction: column; gap: 10px; }
+  .last__actions > * { flex: none; height: auto; min-height: 72px; }
+  .last__actions .btn-gold { width: 100%; }
+  .conds { padding: 22px 18px 24px; }
   .conds__ttl { font-size: 17px; }
   .conds__list li { padding-left: 20px; font-size: 13px; line-height: 1.7; }
 
