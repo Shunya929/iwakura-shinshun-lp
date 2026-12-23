@@ -283,7 +283,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
 }
 .tokuten__pre { font-size: 24px; letter-spacing: .08em; }
 .tokuten__num { display: flex; align-items: baseline; gap: 8px; color: var(--gold-light); font-size: 30px; letter-spacing: .04em; }
-.tokuten__num span { font-size: 124px; line-height: 1; letter-spacing: 0; }
+.tokuten__num span { font-size: 124px; line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums; text-align: right; }
 .tokuten__get { font-size: 34px; letter-spacing: .1em; }
 .tokuten__limit { font-family: var(--sans); font-size: 18px; letter-spacing: .08em; color: var(--gold-light); }
 .tokuten__what { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 112px 40px; }
@@ -397,7 +397,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
 .ptnav a span { font-family: var(--mincho); font-weight: 500; font-size: 24px; }
 
 .tiers { position: relative; max-width: 1200px; margin: 60px auto 0; display: flex; flex-direction: column; gap: 88px; }
-.tier { display: flex; align-items: flex-start; padding-top: 32px; border-top: 1px solid var(--gold); scroll-margin-top: 20px; }
+.tier { position: relative; display: flex; align-items: flex-start; padding-top: 32px; border-top: 1px solid var(--gold); scroll-margin-top: 20px; }
 .tier__head { flex: 0 0 260px; font-family: var(--mincho); font-weight: 500; }
 .tier__pt { display: flex; align-items: baseline; gap: 4px; color: var(--gold); font-size: 20px; letter-spacing: .03em; }
 .tier__pt span { font-size: 88px; line-height: 1; letter-spacing: 0; }
@@ -477,6 +477,9 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
   scrollbar-width: none;
 }
 .slider__track::-webkit-scrollbar { display: none; }
+.slider__track { cursor: grab; }
+.slider__track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.slider__track img { -webkit-user-drag: none; user-select: none; }
 .house { flex: 0 0 384px; scroll-snap-align: start; border: 1px solid var(--line); background: #fff; }
 .house__photo { height: 248px; overflow: hidden; }
 .house__photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -892,6 +895,25 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
 
 @media (prefers-reduced-motion: reduce) {
   .gaikan { overflow-x: auto; }
+}
+
+/* ポイント一覧から移動した段：金の線でなぞる */
+.tier::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: -2px;
+  height: 3px;
+  background: var(--gold);
+  scale: 0 1;
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+}
+.tier.is-arrived::before { animation: tier-arrive 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes tier-arrive {
+  0% { scale: 0 1; opacity: 1; }
+  55% { scale: 1 1; opacity: 1; }
+  100% { scale: 1 1; opacity: 0; }
 }
 
 @keyframes fv-zoom { from { scale: 1.08; } to { scale: 1; } }
