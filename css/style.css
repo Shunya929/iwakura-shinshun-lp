@@ -725,40 +725,48 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
   .life__end { font-size: 21px; padding: 0 20px; }
 
   /* 06 */
-  .kaden { padding: 72px 18px 72px; }
-  .kaden__bg { width: 100%; height: auto; }
-  .ptnav { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 32px; }
-  .ptnav a { padding: 8px 0 10px; font-size: 11px; }
-  .ptnav a span { font-size: 19px; }
-  .tiers { margin-top: 40px; gap: 56px; }
-  .tier { flex-direction: column; padding-top: 20px; }
-  .tier__head { flex: none; display: flex; justify-content: space-between; align-items: baseline; width: 100%; margin-bottom: 16px; }
-  .tier__pt { font-size: 14px; }
-  .tier__pt span { font-size: 56px; }
+  .kaden { padding: 70px 22px 64px; }
+  .kaden__bg { width: 100%; height: 100%; }
+  .kaden .sec-head { gap: 6px; }
+  .kaden .sec-head__en { line-height: normal; }
+  .kaden .sec-head__ttl { font-size: 27px; line-height: 1.55; letter-spacing: .12em; }
+  .kaden .sec-head__lead { font-size: 13px; line-height: 1.9; letter-spacing: .04em; }
+  .ptnav { display: grid; grid-template-columns: repeat(5, 1fr); row-gap: 6px; margin-top: 36px; }
+  .ptnav a { padding: 9px 0; font-size: 11px; line-height: normal; }
+  .ptnav a span { font-size: 20px; }
+  .tiers { margin-top: 36px; gap: 56px; }
+  .tier { flex-direction: column; padding-top: 18px; }
+  .tier__head { flex: none; display: flex; justify-content: space-between; align-items: baseline; width: 100%; margin-bottom: 18px; }
+  .tier__pt { font-size: 17px; }
+  .tier__pt span { font-size: 58px; }
   .tier__label { margin: 0; font-size: 14px; }
   .tier__body { width: 100%; gap: 12px; }
   .tier__note { font-size: 11px; }
   .pcards { gap: 10px; }
   .pcards--l, .pcards--m { grid-template-columns: repeat(2, 1fr); }
   .pcards--s { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .pcard { gap: 10px; padding: 12px 10px 12px; }
-  .pcard__photo, .pcards--l .pcard__photo { height: 110px; }
-  .pcards--s .pcard__photo { height: 80px; }
-  .pcard__name, .pcards--l .pcard__name { font-size: 13px; }
-  .pcard__desc, .pcards--l .pcard__desc { font-size: 11px; }
-  .pcards--s .pcard { padding: 10px 8px; }
-  .pcards--s .pcard__name { font-size: 11px; }
+  .pcard { min-height: 222px; gap: 8px; padding: 14px 12px 12px; }
+  .pcard__photo, .pcards--l .pcard__photo { height: 128px; }
+  .pcards--s .pcard__photo { height: 84px; }
+  .pcard__txt { gap: 3px; }
+  .pcard__name, .pcards--l .pcard__name { font-size: 14px; }
+  .pcard__desc, .pcards--l .pcard__desc { font-size: 11.5px; }
+  .pcards--s .pcard { min-height: 168px; padding: 8px 6px 6px; }
+  .pcards--s .pcard__name { font-size: 11.5px; }
   .pcards--s .pcard__desc { font-size: 10px; }
+  .pcards--s .pcard__photo--icon img { width: 37px; height: auto; }
+  .pcard__photo--ac { background: #e6e3dd; }
+  .pcard__photo--ac img { mix-blend-mode: lighten; }
   .pcard__photo--tbd { font-size: 11px; }
-  .pcards--wide .pcard { flex-direction: column; align-items: stretch; }
-  .pcards--wide .pcard__photo { flex: none; height: 200px; }
-  .pcards--wide .pcard__txt { padding: 20px 18px 22px; gap: 6px; }
+  .pcards--wide .pcard { min-height: 0; flex-direction: column; align-items: stretch; }
+  .pcards--wide .pcard__photo { flex: none; height: 220px; }
+  .pcards--wide .pcard__txt { padding: 18px 18px 20px; gap: 6px; }
   .pcards--wide .pcard__name { font-size: 22px; }
   .pcards--wide .pcard__desc { font-size: 13px; }
-  .kaden__foot { margin-top: 48px; }
-  .kaden__free { font-size: 19px; }
-  .kaden__note { font-size: 11px; text-align: left; }
-  .kaden__bridge { margin-top: 48px; font-size: 21px; line-height: 1.6; }
+  .kaden__foot { margin-top: 36px; }
+  .kaden__free { font-size: 19px; letter-spacing: .03em; }
+  .kaden__note { margin-top: 10px; font-size: 11px; }
+  .kaden__bridge { margin-top: 36px; font-size: 22px; line-height: 1.65; letter-spacing: .09em; }
 
   /* 07 */
   .quality__hero { flex-direction: column; align-items: stretch; background: linear-gradient(180deg, #efedeb 8%, #e6e3df 60%, #cbc7be 100%); }
