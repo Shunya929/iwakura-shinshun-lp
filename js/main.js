@@ -141,12 +141,11 @@
     });
   });
 
-  // 見学できる家：スライダー（自動送り・矢印・ドット・ドラッグ／スワイプ）
+  // 見学できる家：スライダー（矢印・ドット・ドラッグ／スワイプ）
   document.querySelectorAll('[data-slider]').forEach(function (slider) {
     var track = slider.querySelector('.slider__track');
     var items = track.children;
     var dots = slider.parentNode.querySelectorAll('.slider__dot');
-    var INTERVAL = 4500;
 
     var atEnd = function () { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; };
     var current = function () {
@@ -165,39 +164,12 @@
     var next = function () { if (atEnd()) goTo(0); else goTo(current() + 1); };
     var prev = function () { if (track.scrollLeft <= 4) goTo(items.length - 1); else goTo(current() - 1); };
 
-    // 自動送り：画面に見えていて、操作中でないときだけ動かす
-    var autoTimer = null, inView = false, hovering = false, focused = false, dragging = false, touchHold = false;
-    var canPlay = function () {
-      return !reduceMotion && inView && !hovering && !focused && !dragging && !touchHold && !document.hidden;
-    };
-    var stop = function () { clearInterval(autoTimer); autoTimer = null; };
-    var play = function () {
-      stop();
-      if (canPlay()) autoTimer = setInterval(next, INTERVAL);
-    };
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        inView = entries[0].isIntersecting;
-        play();
-      }, { threshold: 0.4 }).observe(slider);
-    }
-    document.addEventListener('visibilitychange', play);
-    slider.addEventListener('mouseenter', function () { hovering = true; play(); });
-    slider.addEventListener('mouseleave', function () { hovering = false; play(); });
-    slider.addEventListener('focusin', function () { focused = true; play(); });
-    slider.addEventListener('focusout', function () { focused = false; play(); });
-    var touchTimer;
-    track.addEventListener('touchstart', function () { touchHold = true; clearTimeout(touchTimer); play(); }, { passive: true });
-    track.addEventListener('touchend', function () {
-      // 指を離してから少し待って自動送りを再開
-      clearTimeout(touchTimer);
-      touchTimer = setTimeout(function () { touchHold = false; play(); }, INTERVAL);
-    }, { passive: true });
+    var dragging = false;
 
     // 矢印・ドット
-    slider.querySelector('.slider__arrow--prev').addEventListener('click', function () { prev(); play(); });
-    slider.querySelector('.slider__arrow--next').addEventListener('click', function () { next(); play(); });
-    dots.forEach(function (dot, i) { dot.addEventListener('click', function () { goTo(i); play(); }); });
+    slider.querySelector('.slider__arrow--prev').addEventListener('click', prev);
+    slider.querySelector('.slider__arrow--next').addEventListener('click', next);
+    dots.forEach(function (dot, i) { dot.addEventListener('click', function () { goTo(i); }); });
 
     // PC：マウスでつかんで動かす
     var startX = 0, startLeft = 0, moved = false;
@@ -207,7 +179,6 @@
       startX = e.clientX; startLeft = track.scrollLeft;
       track.classList.add('is-dragging');
       track.setPointerCapture(e.pointerId);
-      play();
     });
     track.addEventListener('pointermove', function (e) {
       if (!dragging) return;
@@ -225,7 +196,6 @@
       if (dx < -40 && items[c].offsetLeft - items[0].offsetLeft < track.scrollLeft) c++;
       else if (dx > 40 && items[c].offsetLeft - items[0].offsetLeft > track.scrollLeft) c--;
       goTo(c);
-      play();
     };
     track.addEventListener('pointerup', endDrag);
     track.addEventListener('pointercancel', endDrag);
