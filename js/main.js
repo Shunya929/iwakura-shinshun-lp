@@ -48,7 +48,7 @@
       '.ptnav', '.tier__head', '.kaden__foot', '.kaden__bridge',
       '.quality__copy', '.quality__end',
       '.slider', '.visit__cta',
-      '.info__head', '.last__head', '.last__msg', '.last .btn-gold', '.conds'
+      '.info__head', '.info__actions', '.last__head', '.last__msg', '.last .btn-gold', '.conds'
     ];
     var groups = [
       ['.steps__list', '.step'],
