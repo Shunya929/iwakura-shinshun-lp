@@ -415,7 +415,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
 .pcard__photo--cover img { object-fit: cover; }
 .pcard__photo--top img { object-fit: cover; object-position: top; }
 .pcard__photo--icon { display: flex; align-items: center; justify-content: center; background: #f3efe6; }
-.pcard__photo--icon img { width: 52px; height: 38px; }
+.pcard__photo--icon { padding: 8px; }
+.pcard__photo--icon img { width: 100%; height: 100%; object-fit: contain; }
 .pcard__photo--tbd { display: flex; align-items: center; justify-content: center; background: #e9e7e6; font-size: 13px; line-height: 1.6; color: var(--gray2); text-align: center; }
 .pcard__txt { display: flex; flex-direction: column; gap: 5px; }
 .pcard__name { font-size: 18px; font-weight: 500; line-height: 1.4; }
@@ -761,7 +762,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
   .pcards--s .pcard { min-height: 168px; padding: 8px 6px 6px; }
   .pcards--s .pcard__name { font-size: 11.5px; }
   .pcards--s .pcard__desc { font-size: 10px; }
-  .pcards--s .pcard__photo--icon img { width: 37px; height: auto; }
+  .pcards--s .pcard__photo--icon { padding: 4px; }
   .pcard__photo--ac { background: #e6e3dd; }
   .pcard__photo--ac img { mix-blend-mode: lighten; }
   .pcard__photo--tbd { font-size: 11px; }
