@@ -523,6 +523,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
 .slider__dot { width: 7px; height: 7px; border-radius: 50%; background: #cfc8ba; }
 .slider__dot.is-active { background: var(--gold); }
 .visit__cta { position: relative; }
+.visit__note { position: relative; margin-top: -32px; font-size: 13px; color: var(--gray2); }
 
 /* =========================================================
    08 来場のご案内
@@ -840,6 +841,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
   .slider__arrow--prev { left: 6px; }
   .slider__arrow--next { right: 6px; }
   .visit__cta { width: 100%; padding: 0 22px; }
+  .visit__note { margin-top: -20px; padding: 0 22px; font-size: 11px; }
 
   /* 来場のご案内 */
   .access { padding: 60px 22px; }
