@@ -425,8 +425,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
 /* エアコン：黒背景の写真をなじませる */
 .pcard__photo--ac { background: #e6e3dd; }
 .pcard__photo--ac img { mix-blend-mode: lighten; }
-.pcard__photo--curtain { color: var(--gold); }
-.pcard__photo--curtain svg { width: 40%; height: auto; max-height: 80%; }
+.pcard__photo--logo { display: flex; align-items: center; justify-content: center; padding: 14px 0; }
+.pcard__photo--logo img { width: auto; height: 100%; object-fit: contain; }
 .pcard__photo--tbd { display: flex; align-items: center; justify-content: center; background: #e9e7e6; font-size: 13px; line-height: 1.6; color: var(--gray2); text-align: center; }
 .pcard__txt { display: flex; flex-direction: column; gap: 5px; }
 .pcard__name { font-size: 18px; font-weight: 500; line-height: 1.4; }
