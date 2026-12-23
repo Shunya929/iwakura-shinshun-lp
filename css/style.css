@@ -560,7 +560,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
 .last__ttl { font-family: var(--mincho); font-weight: 400; font-size: 40px; line-height: 1.55; letter-spacing: .12em; text-align: center; }
 .last__en { font-family: var(--cond); font-size: 19px; letter-spacing: .1em; color: var(--gold-light); }
 .last__msg { font-family: var(--mincho); font-size: 30px; line-height: 1.7; letter-spacing: .08em; text-align: center; }
-.last__actions { display: flex; gap: 16px; width: 920px; max-width: 100%; }
+.last__actions { scroll-margin-top: 30vh; display: flex; gap: 16px; width: 920px; max-width: 100%; }
 .last__actions > * { flex: 1; height: 80px; }
 .last__actions .btn-gold { width: auto; }
 .last__actions .btn-tel { padding-block: 0; border-color: var(--gold-light); background: rgba(255, 255, 255, .96); }
@@ -570,24 +570,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
 .conds__list li { position: relative; padding-left: 27px; font-size: 17px; line-height: 1.75; color: rgba(255, 255, 255, .9); }
 .conds__list li + li { margin-top: 8px; }
 .conds__list li::before { content: "—"; position: absolute; left: 0; color: var(--gold-light); }
-
-/* お問い合わせ帯 */
-.contact { display: flex; color: #fff; }
-.contact__item {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 116px;
-  background: var(--gold);
-  border: .5px solid #c6a85c;
-  transition: opacity .2s;
-}
-.contact__item:hover { opacity: .9; }
-.contact__main { font-size: 20px; font-weight: 700; letter-spacing: .06em; }
-.contact__sub { font-size: 14px; letter-spacing: .03em; }
 
 /* フッター */
 .footer { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 72px 20px; background: #d9d9d9; text-align: center; }
@@ -882,10 +864,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
   .conds__ttl { font-size: 17px; }
   .conds__list li { padding-left: 20px; font-size: 13px; line-height: 1.7; }
 
-  .contact { flex-direction: column; }
-  .contact__item { height: 88px; gap: 4px; }
-  .contact__main { font-size: 17px; }
-  .contact__sub { font-size: 12px; }
 
   .footer { gap: 16px; padding: 48px 20px; }
   .footer__logo { width: 156px; }
