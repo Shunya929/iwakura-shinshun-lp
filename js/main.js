@@ -26,6 +26,67 @@
     onScroll();
   }
 
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 外観の帯：画像を複製して無限ループ
+  document.querySelectorAll('[data-loop]').forEach(function (loop) {
+    if (reduceMotion) return;
+    var track = loop.querySelector('.gaikan__track');
+    Array.prototype.slice.call(track.children).forEach(function (img) {
+      var clone = img.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+    loop.classList.add('is-loop');
+  });
+
+  // スクロールで表示
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var single = [
+      '.sec-head', '.tag', '.tokuten', '.steps__ttl', '.about__note',
+      '.scene__body', '.life__end',
+      '.ptnav', '.tier__head', '.kaden__foot', '.kaden__bridge',
+      '.quality__copy', '.quality__end',
+      '.slider', '.visit__cta',
+      '.info__head', '.last__head', '.last__msg', '.last .btn-gold', '.conds'
+    ];
+    var groups = [
+      ['.steps__list', '.step'],
+      ['.features', '.feature'],
+      ['.info__list', '.info__row'],
+      ['.scene__items', '.kcard'],
+      ['.pcards', '.pcard']
+    ];
+    var targets = [];
+    document.querySelectorAll(single.join(',')).forEach(function (el) {
+      el.classList.add('reveal');
+      targets.push(el);
+    });
+    groups.forEach(function (g) {
+      document.querySelectorAll(g[0]).forEach(function (list) {
+        list.querySelectorAll(':scope > ' + g[1]).forEach(function (el, i) {
+          el.classList.add('reveal');
+          el.style.setProperty('--d', i % 4);
+          targets.push(el);
+        });
+      });
+    });
+    document.querySelectorAll('.scene__photo, .quality__photo').forEach(function (el) {
+      el.classList.add('reveal-img');
+      targets.push(el);
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-inview');
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
   // 見学できる家：スライダー（矢印・ドット）
   document.querySelectorAll('[data-slider]').forEach(function (slider) {
     var track = slider.querySelector('.slider__track');
