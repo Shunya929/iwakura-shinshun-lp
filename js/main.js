@@ -122,11 +122,33 @@
     countIo.observe(countEl);
   }
 
+  // SP：30万ポイントまで表示し、25万〜5万ポイントはボタンで開く
+  var tiers = document.querySelector('.tiers');
+  var more = document.getElementById('tiers-more');
+  var moreBtn = document.querySelector('.tiers__toggle');
+  var setMore = function (open) {
+    if (!tiers || !moreBtn) return;
+    tiers.classList.toggle('is-collapsed', !open);
+    moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    moreBtn.querySelector('.tiers__toggle-txt').textContent = open ? '閉じる' : '25万〜5万ポイントの商品を見る';
+  };
+  if (tiers && more && moreBtn) {
+    setMore(false);
+    moreBtn.addEventListener('click', function () {
+      var open = moreBtn.getAttribute('aria-expanded') !== 'true';
+      setMore(open);
+      // 閉じたらボタンの位置まで戻す
+      if (!open) moreBtn.scrollIntoView({ block: 'center' });
+    });
+  }
+
   // ポイント一覧から移動した段に、金の線で合図
   document.querySelectorAll('.ptnav a').forEach(function (a) {
     a.addEventListener('click', function () {
       var tier = document.querySelector(a.getAttribute('href'));
       if (!tier) return;
+      // 閉じた中の段へ移動するときは先に開く
+      if (more && more.contains(tier)) setMore(true);
       var done = false;
       var mark = function () {
         if (done) return;
@@ -177,19 +199,23 @@
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       dragging = true; moved = false;
       startX = e.clientX; startLeft = track.scrollLeft;
-      track.classList.add('is-dragging');
-      track.setPointerCapture(e.pointerId);
     });
     track.addEventListener('pointermove', function (e) {
       if (!dragging) return;
       var dx = e.clientX - startX;
-      if (Math.abs(dx) > 3) moved = true;
-      track.scrollLeft = startLeft - dx;
+      // 動き出してからつかむ（ただのクリックは物件ページへのリンクに届く）
+      if (!moved && Math.abs(dx) > 3) {
+        moved = true;
+        track.classList.add('is-dragging');
+        track.setPointerCapture(e.pointerId);
+      }
+      if (moved) track.scrollLeft = startLeft - dx;
     });
     var endDrag = function (e) {
       if (!dragging) return;
       dragging = false;
       track.classList.remove('is-dragging');
+      if (!moved) return;
       if (track.hasPointerCapture(e.pointerId)) track.releasePointerCapture(e.pointerId);
       // 動かした向きに1枚分スナップ
       var dx = e.clientX - startX, c = current();

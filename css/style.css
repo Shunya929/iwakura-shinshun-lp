@@ -404,6 +404,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
 .tier__label { margin-top: 10px; font-size: 20px; letter-spacing: .04em; }
 .tier__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
 .tier__note { font-size: 14px; line-height: 1.7; color: var(--gray2); }
+.tiers__more { display: flex; flex-direction: column; gap: inherit; }
+.tiers__toggle { display: none; }
 
 .pcards { display: grid; gap: 20px; }
 .pcards--l { grid-template-columns: repeat(2, 1fr); }
@@ -489,6 +491,12 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
 .house__area { padding: 3px 10px; background: #efeae0; font-size: 14px; font-weight: 500; letter-spacing: .04em; color: var(--gold); }
 .house__name { font-family: var(--mincho); font-weight: 500; font-size: 21px; letter-spacing: .02em; }
 .house__access { font-size: 16px; color: var(--gray); }
+.house__link { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+.house__photo img { transition: scale .5s ease; }
+.house__link:hover .house__photo img { scale: 1.04; }
+.house__more { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 14px; font-weight: 500; letter-spacing: .06em; color: var(--gold); }
+.house__more::after { content: ""; width: 6px; height: 6px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; rotate: 45deg; transition: translate .3s ease; }
+.house__link:hover .house__more::after { translate: 3px 0; }
 .slider__arrow {
   position: absolute;
   top: 100px;
@@ -750,6 +758,12 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
   .tier__label { margin: 0; font-size: 14px; }
   .tier__body { width: 100%; gap: 12px; }
   .tier__note { font-size: 11px; }
+  /* SP：30万ポイントまで表示し、残りはボタンで開く */
+  .tiers.is-collapsed .tiers__more { display: none; }
+  .tiers__toggle { margin-top: -24px; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 15px 0; border: 1px solid var(--gold); background: #fff; color: var(--gold); font-size: 14px; font-weight: 700; letter-spacing: .08em; }
+  .tiers__toggle::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; rotate: 45deg; transition: rotate .3s ease, margin .3s ease; }
+  .tiers__toggle[aria-expanded="true"]::after { rotate: -135deg; margin-top: 4px; }
+  .house__more { font-size: 12px; margin-top: 4px; }
   .pcards { gap: 10px; }
   .pcards--l, .pcards--m { grid-template-columns: repeat(2, 1fr); }
   .pcards--s { grid-template-columns: repeat(3, 1fr); gap: 8px; }
