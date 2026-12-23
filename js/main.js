@@ -4,7 +4,8 @@
   // SP：ハンバーガーメニュー
   var menuBtn = document.querySelector('.menu-btn');
   var nav = document.getElementById('gnav');
-  if (menuBtn && nav) {
+  // WordPress のカスタムHTMLではアンパサンド記号が文字参照に書き換えられて動かなくなるため、このファイルではアンパサンドを使わない
+  if ([menuBtn, nav].every(Boolean)) {
     var toggle = function (open) {
       document.body.classList.toggle('is-menu-open', open);
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -41,7 +42,7 @@
   });
 
   // スクロールで表示
-  if (!reduceMotion && 'IntersectionObserver' in window) {
+  if (!reduceMotion ? 'IntersectionObserver' in window : false) {
     var single = [
       '.sec-head', '.tag', '.tokuten', '.steps__ttl', '.about__note',
       '.scene__body', '.life__end',
@@ -89,7 +90,7 @@
 
   // 100万ポイント：画面に入ったら 0 → 100 にカウントアップ
   var countEl = document.querySelector('.tokuten__num span');
-  if (countEl && !reduceMotion && 'IntersectionObserver' in window) {
+  if ([countEl, !reduceMotion, 'IntersectionObserver' in window].every(Boolean)) {
     var goal = parseInt(countEl.textContent, 10);
     countEl.style.display = 'inline-block';
     // 数字が変わっても幅がぶれないよう、フォント読み込み後の最終幅で固定
@@ -101,7 +102,7 @@
       countEl.textContent = t;
     };
     fixWidth();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fixWidth);
+    if ((document.fonts || {}).ready) document.fonts.ready.then(fixWidth);
     window.addEventListener('resize', fixWidth);
     countEl.textContent = '0';
     var countIo = new IntersectionObserver(function (entries) {
@@ -132,7 +133,7 @@
     moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     moreBtn.querySelector('.tiers__toggle-txt').textContent = open ? '閉じる' : '25万〜5万ポイントの商品を見る';
   };
-  if (tiers && more && moreBtn) {
+  if ([tiers, more, moreBtn].every(Boolean)) {
     setMore(false);
     moreBtn.addEventListener('click', function () {
       var open = moreBtn.getAttribute('aria-expanded') !== 'true';
@@ -148,7 +149,7 @@
       var tier = document.querySelector(a.getAttribute('href'));
       if (!tier) return;
       // 閉じた中の段へ移動するときは先に開く
-      if (more && more.contains(tier)) setMore(true);
+      if (more ? more.contains(tier) : false) setMore(true);
       var done = false;
       var mark = function () {
         if (done) return;
@@ -204,7 +205,7 @@
       if (!dragging) return;
       var dx = e.clientX - startX;
       // 動き出してからつかむ（ただのクリックは物件ページへのリンクに届く）
-      if (!moved && Math.abs(dx) > 3) {
+      if (!moved ? Math.abs(dx) > 3 : false) {
         moved = true;
         track.classList.add('is-dragging');
         track.setPointerCapture(e.pointerId);
@@ -219,8 +220,8 @@
       if (track.hasPointerCapture(e.pointerId)) track.releasePointerCapture(e.pointerId);
       // 動かした向きに1枚分スナップ
       var dx = e.clientX - startX, c = current();
-      if (dx < -40 && items[c].offsetLeft - items[0].offsetLeft < track.scrollLeft) c++;
-      else if (dx > 40 && items[c].offsetLeft - items[0].offsetLeft > track.scrollLeft) c--;
+      if (dx < -40 ? items[c].offsetLeft - items[0].offsetLeft < track.scrollLeft : false) c++;
+      else if (dx > 40 ? items[c].offsetLeft - items[0].offsetLeft > track.scrollLeft : false) c--;
       goTo(c);
     };
     track.addEventListener('pointerup', endDrag);
