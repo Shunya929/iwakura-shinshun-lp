@@ -263,7 +263,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
 }
 .tag__item { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .tag__label { font-family: var(--mincho); font-size: 18px; letter-spacing: .06em; color: var(--gold); }
-.tag__item img { width: 210px; height: auto; }
+.tag__item img { width: 210px; height: 64px; object-fit: contain; }
 .tag__item .tag__sakai { width: 280px; height: 64px; object-fit: contain; }
 .tag__x { font-size: 34px; color: var(--gold); }
 
@@ -307,6 +307,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
 .step__ttl { font-family: var(--mincho); font-weight: 500; font-size: 24px; letter-spacing: .06em; }
 .step__txt { margin-top: -2px; font-size: 17px; line-height: 1.7; color: var(--gray); }
 .about__note { font-size: 14px; line-height: 1.7; color: var(--gray); text-align: center; }
+.about__link { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.conds { scroll-margin-top: 80px; }
 
 /* =========================================================
    03 理想の暮らし
@@ -705,11 +707,11 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
   .gaikan__track img { width: 226px; }
 
   /* 02 */
-  .about { gap: 36px; padding: 72px 20px 64px; }
+  .about { gap: 36px; padding: 72px 20px 24px; }
   .tag { gap: 18px; padding: 22px 0; }
   .tag__item { gap: 8px; }
   .tag__label { font-size: 11px; }
-  .tag__item img { width: 124px; }
+  .tag__item img { width: 124px; height: 36px; }
   .tag__item .tag__sakai { width: 150px; height: 36px; }
   .tag__x { font-size: 22px; }
   .tokuten { flex-direction: column; }
