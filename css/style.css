@@ -604,14 +604,25 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
   .fv__event { font-size: 34px; }
   .fv__num { font-size: 96px; }
   .fv__pointtxt { font-size: 24px; }
-  .catalog { transform: scale(.8); transform-origin: right center; }
-  .badge { transform: scale(.8); }
+  /* 左の文字・ボタンと離すため、右下に寄せて小さく */
+  .catalog { top: auto; bottom: 60px; transform: scale(.72); transform-origin: right bottom; }
+  .badge { top: 412px; right: calc(7.9vw - 40px); transform: scale(.72); }
   .fv__note { display: none; }
   .pcards--s { grid-template-columns: repeat(4, 1fr); }
   .pcards--m { grid-template-columns: repeat(3, 1fr); }
   .tier__head { flex-basis: 200px; }
   .scene__body { width: 560px; padding: 36px 32px; }
   .info { column-gap: 40px; padding: 48px; grid-template-columns: 280px 1fr; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .catalog { transform: scale(.56); }
+  .badge { top: 486px; right: calc(7.9vw - 46px); transform: scale(.56); }
+  /* メニューが折り返さないように詰める */
+  .fv__head { padding: 28px 32px 0 32px; }
+  .fv__logo img { width: 132px; }
+  .gnav { gap: 18px; }
+  .gnav a { font-size: 13px; letter-spacing: .02em; white-space: nowrap; }
+  .gnav .gnav__btn { padding: 10px 14px; }
 }
 
 /* =========================================================
