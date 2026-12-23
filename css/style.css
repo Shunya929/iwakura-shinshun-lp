@@ -457,7 +457,9 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
   flex: 0 0 47.2%;
   padding: 6px 40px 0 152px;
 }
-.quality__copy::before { content: ""; position: absolute; left: 120px; top: 0; width: 1px; height: 190px; background: var(--gold); }
+.quality__headline { position: relative; }
+/* 金の縦線は見出しの高さに合わせる */
+.quality__headline::before { content: ""; position: absolute; left: -32px; top: 0; bottom: 0; width: 1px; background: var(--gold); }
 .quality__ttl { font-family: var(--mincho); font-weight: 400; font-size: 40px; line-height: 1.58; letter-spacing: .1em; }
 .quality__en { margin-top: 10px; font-family: var(--cond); font-size: 19px; letter-spacing: .1em; color: var(--gold); }
 .quality__lead { margin-top: 10px; font-size: 20px; line-height: 1.8; letter-spacing: .04em; }
@@ -601,6 +603,10 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
   .tier__head { flex-basis: 200px; }
   .scene__body { width: 560px; padding: 36px 32px; }
   .info { column-gap: 40px; padding: 48px; grid-template-columns: 280px 1fr; }
+  .quality__copy { flex-basis: 50%; padding: 6px 32px 0 calc(4vw + 32px); }
+  .quality__ttl { font-size: min(34px, 3.3vw); }
+  .quality__lead { font-size: 16px; }
+  .quality__lead br.sp { display: inline; }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .catalog { transform: scale(.56); }
@@ -809,7 +815,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
   /* 07 */
   .quality__hero { flex-direction: column; align-items: stretch; background: linear-gradient(180deg, #efedeb 8%, #e6e3df 60%, #cbc7be 100%); }
   .quality__copy { flex: none; padding: 60px 20px 40px 42px; }
-  .quality__copy::before { left: 22px; top: 60px; height: 140px; }
+  .quality__headline::before { left: -20px; }
   .quality__ttl { font-size: 26px; }
   .quality__en { font-size: 14px; }
   .quality__lead { font-size: 15px; line-height: 1.7; }
@@ -819,7 +825,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0
   .feature__ic { width: 32px; height: 34px; }
   .feature__ttl { font-size: 17px; }
   .feature__txt { font-size: 13px; }
-  .quality__end { padding: 24px 20px 72px; font-size: 20px; }
+  .quality__end { padding: 24px 20px 32px; font-size: 20px; }
 
   /* 08 見学 */
   .visit { gap: 32px; padding: 72px 0 64px; }
